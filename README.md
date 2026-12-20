@@ -9,7 +9,7 @@
 Built with a strict bottom-up philosophy, the project eliminates high-level black-box abstractions to reconstruct every layer of a general-purpose computing stack:
 
 - Hardware RTL: Primitive logic gates, 32-bit ALU, sequential registers, RAM, ROM, and a full 32-bit CPU.
-- Software Toolchain: A custom assembler and a compiler targeting either a subset of C or a custom language (under consideration).
+- Software Toolchain: A custom assembler and a compiler targeting either a custom language (`noralang`).
 
 _\*Fun fact: NORA stands for "No One Reads Assembly"._
 
@@ -219,6 +219,7 @@ make run-<sample> # filename without the '.s' extension
 <summary> Click to expand checklist </summary>
 
 - [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
+- [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
 
 </details>
 
@@ -242,7 +243,7 @@ riscv-stack(noralite)/
 │
 ├── src/                  # Software toolchain & OS
 │   ├── assembler/        # Custom RV32I Assembler (diagnostics, isa, frontend, backend, io)
-│   ├── compiler/         # Compiler for C subset / custom language
+│   ├── compiler/         # Compiler for custom language (noralang)
 │   └── os/               # Dedicated OS for NORAlite SoC
 │
 ├── tests/                # C++ toolchain test suites
