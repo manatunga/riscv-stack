@@ -85,6 +85,8 @@ namespace noralite::compiler
         Assign,        ///< '=' assignment operator.
         PlusEqual,     ///< '+=' addition assignment operator.
         MinusEqual,    ///< '-=' subtraction assignment operator.
+        StarEqual,     ///< '*=' multiplication assignment operator.
+        SlashEqual,    ///< '/=' division assignment operator.
         OrEqual,       ///< '|=' bitwise OR assignment operator.
         AndEqual       ///< '&=' bitwise AND assignment operator.
     };
@@ -232,6 +234,10 @@ namespace noralite::compiler
             return "PlusEqual";
         case TokenKind::MinusEqual:
             return "MinusEqual";
+        case TokenKind::StarEqual:
+            return "StarEqual";
+        case TokenKind::SlashEqual:
+            return "SlashEqual";
         case TokenKind::OrEqual:
             return "OrEqual";
         case TokenKind::AndEqual:
@@ -320,6 +326,10 @@ namespace noralite::compiler
             return "+=";
         case TokenKind::MinusEqual:
             return "-=";
+        case TokenKind::StarEqual:
+            return "*=";
+        case TokenKind::SlashEqual:
+            return "/=";
         case TokenKind::OrEqual:
             return "|=";
         case TokenKind::AndEqual:

@@ -44,12 +44,11 @@ namespace noralite::compiler
     /// @brief Categorized diagnostic codes grouped by compiler stage.
     enum class ErrorCode : std::uint8_t
     {
-        LEX_INVALID_CHAR = 0,     ///< Unrecognized character in input stream.
-        LEX_INVALID_NUMBER,       ///< Malformed integer, hex, or binary literal.
-        LEX_UNTERMINATED_STRING,  ///< String literal missing closing double quote.
-        LEX_UNTERMINATED_CHAR,    ///< Character literal missing closing single quote or invalid length.
-        LEX_UNTERMINATED_COMMENT, ///< Block comment reached end of file before closing delimiter.
-        LEX_INVALID_ESCAPE,       ///< Unknown escape sequence in string or character literal.
+        LEX_INVALID_CHAR = 0,    ///< Unrecognized character in input stream.
+        LEX_INVALID_NUMBER,      ///< Malformed integer, hex, or binary literal.
+        LEX_UNTERMINATED_STRING, ///< String literal missing closing double quote.
+        LEX_UNTERMINATED_CHAR,   ///< Character literal missing closing single quote or invalid length.
+        LEX_INVALID_ESCAPE,      ///< Unknown escape sequence in string or character literal.
 
         PARSE_UNEXPECTED_TOKEN = 20, ///< Token violated expected grammar rule.
         PARSE_EXPECTED_EXPRESSION,   ///< Missing expression where an operand was required.
@@ -95,8 +94,6 @@ namespace noralite::compiler
             return "LEX_UNTERMINATED_STRING";
         case ErrorCode::LEX_UNTERMINATED_CHAR:
             return "LEX_UNTERMINATED_CHAR";
-        case ErrorCode::LEX_UNTERMINATED_COMMENT:
-            return "LEX_UNTERMINATED_COMMENT";
         case ErrorCode::LEX_INVALID_ESCAPE:
             return "LEX_INVALID_ESCAPE";
         case ErrorCode::PARSE_UNEXPECTED_TOKEN:

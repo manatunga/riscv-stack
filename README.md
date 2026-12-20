@@ -47,8 +47,8 @@ Below is the planned architecture at a glance as a stack:
 |           |           +-------------------+   |        |
 |   dmem_rdata[31:0]                      dmem_addr/     |
 |           |                             wdata/wstrb    |
-|   [ Address Decoder ] <-----------------------+        | 
-|      |           |                                     | 
+|   [ Address Decoder ] <-----------------------+        |
+|      |           |                                     |
 |      v           v                                     |
 | [ Data RAM ]  [ MMIO ]                                 |
 +--------------------------------------------------------+
@@ -56,7 +56,8 @@ Below is the planned architecture at a glance as a stack:
 ```
 
 ### Elaborated Hardware SoC & CPU Schematic
-*Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL Elaboration:*
+
+_Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL Elaboration:_
 
 **SoC:**
 
@@ -70,23 +71,21 @@ Below is the planned architecture at a glance as a stack:
   <img src="assets/cpu_schematic.svg" alt="NORAlite SoC RTL Schematic" width="100%">
 </p>
 
-
 ## Hardware Specifications
 
-| Subsystem | Specification |
-| :--- | :--- |
-| **ISA** | RISC-V RV32I (32-bit Base Integer Set — R, I, S, B, U, and J formats) |
-| **Microarchitecture** | Single-cycle Harvard-style core (`CPI = 1.0`) |
-| **Word & Address Width** | 32-bit datapath, 32-bit byte-addressed memory space |
-| **Register File** | 32 × 32-bit registers (`x0`–`x31`, `x0` hardwired to `0`), 2 async read / 1 sync write |
-| **ALU (`alu32`)** | Gate-level ripple-carry adder/subtractor, 5-stage barrel shifter, `SLT`/`SLTU`, bitwise logic |
-| **Execution Units** | Dedicated `branch_unit`, 5-format `imm_gen`, and byte-aligning `lsu` (`wstrb[3:0]`) |
-| **Instruction ROM (`imem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF` (`$readmemh` initialized) |
-| **Data RAM (`dmem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF`, byte-masked writes (`SB`/`SH`/`SW`) |
-| **MMIO Peripherals** | `0x1000_0000` UART TX Console · `0x1000_0004` Integer Debug · `0x1000_0008` System Halt |
-| **Design Methodology** | Structural gate-level datapath (`and_gate`, `or_gate`, `xor_gate`, `not_gate`, `nand_gate`, `nor_gate` & `dff` primitives) + combinational control decoder |
-| **Compliance** | Verified against official [`riscv-tests`](https://github.com/riscv-software-src/riscv-tests) (`38/38` `rv32ui` base integer tests passing end-to-end) |
-
+| Subsystem                    | Specification                                                                                                                                              |
+| :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ISA**                      | RISC-V RV32I (32-bit Base Integer Set — R, I, S, B, U, and J formats)                                                                                      |
+| **Microarchitecture**        | Single-cycle Harvard-style core (`CPI = 1.0`)                                                                                                              |
+| **Word & Address Width**     | 32-bit datapath, 32-bit byte-addressed memory space                                                                                                        |
+| **Register File**            | 32 × 32-bit registers (`x0`–`x31`, `x0` hardwired to `0`), 2 async read / 1 sync write                                                                     |
+| **ALU (`alu32`)**            | Gate-level ripple-carry adder/subtractor, 5-stage barrel shifter, `SLT`/`SLTU`, bitwise logic                                                              |
+| **Execution Units**          | Dedicated `branch_unit`, 5-format `imm_gen`, and byte-aligning `lsu` (`wstrb[3:0]`)                                                                        |
+| **Instruction ROM (`imem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF` (`$readmemh` initialized)                                                                    |
+| **Data RAM (`dmem`)**        | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF`, byte-masked writes (`SB`/`SH`/`SW`)                                                         |
+| **MMIO Peripherals**         | `0x1000_0000` UART TX Console · `0x1000_0004` Integer Debug · `0x1000_0008` System Halt                                                                    |
+| **Design Methodology**       | Structural gate-level datapath (`and_gate`, `or_gate`, `xor_gate`, `not_gate`, `nand_gate`, `nor_gate` & `dff` primitives) + combinational control decoder |
+| **Compliance**               | Verified against official [`riscv-tests`](https://github.com/riscv-software-src/riscv-tests) (`38/38` `rv32ui` base integer tests passing end-to-end)      |
 
 ## Quick Start
 
@@ -190,7 +189,7 @@ make run-<sample> # filename without the '.s' extension
 
 </details>
 
-### Section II: The Software 
+### Section II: The Software
 
 #### Phase 6 - RV32I Assembler
 
@@ -221,6 +220,7 @@ make run-<sample> # filename without the '.s' extension
 - [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
 - [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`frontend/token.hpp`).
+- [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`frontend/`: `lexer.hpp` & `lexer.cpp`).
 
 </details>
 
