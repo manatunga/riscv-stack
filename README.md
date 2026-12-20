@@ -220,6 +220,7 @@ make run-<sample> # filename without the '.s' extension
 
 - [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
+- [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`frontend/token.hpp`).
 
 </details>
 
