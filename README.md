@@ -220,6 +220,8 @@ make run-<sample> # filename without the '.s' extension
 
 - [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
 
+</details>
+
 ## Repository Structure
 
 ```
