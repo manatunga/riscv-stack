@@ -24,10 +24,10 @@ target_include_directories(noralite_asm_lib PUBLIC
 )
 
 # CLI executable
-add_executable(noralite-asm
+add_executable(nora-asm
     src/assembler/main.cpp
 )
-target_link_libraries(noralite-asm PRIVATE noralite_asm_lib)
+target_link_libraries(nora-asm PRIVATE noralite_asm_lib)
 
 # CTest unit & golden test targets
 enable_testing()

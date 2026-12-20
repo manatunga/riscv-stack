@@ -8,7 +8,7 @@ from pathlib import Path
 RISCV_TESTS_DIR = Path("third_party/riscv-tests/isa/rv32ui")
 MACROS_DIR = Path("third_party/riscv-tests/isa/macros/scalar")
 CUSTOM_ENV_DIR = Path("custom_env")
-ASM_BIN = Path("build/asm/noralite-asm")
+ASM_BIN = Path("build/asm/nora-asm")
 SIM_BIN = Path("build/tb_noralite_soc.vvp")
 OUT_DIR = Path("build/riscv_tests")
 

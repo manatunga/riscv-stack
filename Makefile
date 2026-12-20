@@ -42,5 +42,5 @@ test-riscv: all asm
 
 run-%: programs/asm/%.s soc asm
 	@mkdir -p $(BUILD_DIR)/programs
-	./build/asm/noralite-asm $< -o $(BUILD_DIR)/programs/$*.hex
+	./build/asm/nora-asm $< -o $(BUILD_DIR)/programs/$*.hex
 	$(VVP) $(RTL_BUILD_DIR)/tb_noralite_soc.vvp +HEX=$(BUILD_DIR)/programs/$*.hex

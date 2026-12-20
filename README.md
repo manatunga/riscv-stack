@@ -1,6 +1,6 @@
 # NORAlite
 
-> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing)
+> Current Status: Phase 7 — Custom NoraLang and `nora-cc` Compiler. Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing)
 
 <img src="https://img.shields.io/badge/language-Verilog%20%7C%20C++20%20%7C%20RISC--V%20Assembly-blue?style=for-the-badge">&nbsp;&nbsp; <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge">
 
@@ -20,6 +20,8 @@ NORAlite implements a minimalistic, general-purpose full-stack computer system b
 At the core of its hardware, NORAlite houses a Harvard-style single-cycle processor integrating core components (ALU, program counter, 32 general-purpose registers, branch unit, control unit, and LSU). Strip away all abstraction, and the hardware of NORAlite is an amalgamation of self-created primitive logic gates (`AND`, `OR`, `NOT`, and `NAND`).
 
 Alongside the RISC-V CPU, NORAlite also contains dedicated external RAM and ROM modules wired into the CPU at a top-level SoC module. This paves the way for much more convenient testing and allows for modular peripheral upgrades in the future.
+
+Towards the software stack built on NORAlite, this computer system features a fully handcrafted two-pass RV32I Assembler, comprised of a batch (eager), zero-copy lexer, a line-oriented LL(2) recusive descent parser, and a two-pass encoder that is able to compile any RISC-V Assembly written for the RV32I integer-set down to a machine-code hex file, that can be directly consumed and executed by the NORAlite SoC.
 
 Below is the planned architecture at a glance as a stack:
 
@@ -120,7 +122,7 @@ make test-asm
 make test-riscv
 
 # Assemble a program into Verilog hex
-./build/asm/noralite-asm programs/sample.s -o build/sample.hex
+./build/asm/nora-asm programs/sample.s -o build/sample.hex
 
 # Assemble and run a sample (programs/asm/sample.s) in one go
 make run-<sample> # filename without the '.s' extension
@@ -210,6 +212,13 @@ make run-<sample> # filename without the '.s' extension
 - [x] Add sample RV32I assembly programs executable to test SoC and Assembler toolchain (`programs/asm/`).
 
 </details>
+
+#### Phase 7 - NoraLang Compiler
+
+<details>
+<summary> Click to expand checklist </summary>
+
+- [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
 
 ## Repository Structure
 

@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
 
     if (input_path.empty())
     {
-        std::cerr << "usage: noralite-asm <input.s> [-o <output.hex>]\n";
+        std::cerr << "usage: nora-asm <input.s> [-o <output.hex>]\n";
         return 1;
     }
 
