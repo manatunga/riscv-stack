@@ -221,6 +221,7 @@ make run-<sample> # filename without the '.s' extension
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
 - [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`lexer/token.hpp`).
 - [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`lexer/`: `lexer.hpp` & `lexer.cpp`).
+- [x] Lay out payload, node and arena data structures for the arena-allocated flat AST (`parser/`: `ast.hpp` & `ast.cpp`).
 
 </details>
 
