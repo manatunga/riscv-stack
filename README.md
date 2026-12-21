@@ -95,7 +95,7 @@ _Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL El
 - **GNU Make** (`make`)
 - **CMake `3.20+`** (`cmake`)
 - A **C++20** compiler (`g++` or `clang++`)
-- **RISC-V GNU Toolchain** (`riscv64-unknown-elf-gcc`), optional - required only for `make test-riscv`
+- **Python 3** & **Git** (required only for `make test-riscv` compliance suite)
 
 ### Build & Run Simulations
 
@@ -108,23 +108,33 @@ cd riscv-stack
 make
 
 # Run the full RV32I CPU integration testbench
-vvp build/tb_cpu32.vvp
+vvp build/rtl/tb_cpu32.vvp
 
-# Or run every unit and integration testbench in build/
+# Or run every RTL unit and SoC integration testbench in build/rtl/
 make test
 
-# Build and test the C++20 assembler
+# Build and test the C++20 assembler (nora-asm)
 make asm
 make test-asm
 
-# Run official RISC-V RV32I compliance suite (38/38 rv32ui tests)
+# Build and test the C++20 compiler (nora-cc)
+make compiler
+make test-compiler
+
+# Run official RISC-V RV32I compliance suite (auto-clones riscv-tests on first run)
 make test-riscv
 
-# Assemble a program into Verilog hex
-./build/asm/nora-asm programs/sample.s -o build/sample.hex
+# Run every RTL, assembler, compiler, and compliance test suite
+make test-all
 
-# Assemble and run a sample (programs/asm/sample.s) in one go
+# Assemble a program into Verilog hex
+./build/asm/nora-asm programs/asm/00_soc_smoke_test.s -o build/sample.hex
+
+# Assemble and run an assembly sample (programs/asm/<sample>.s) on the SoC in one go
 make run-<sample> # filename without the '.s' extension
+
+# Compile, assemble, and run a NORAlang program (programs/nora/<sample>.nora) on the SoC
+make run-nora-<sample> # filename without the '.nora' extension
 ```
 
 ## Current Status

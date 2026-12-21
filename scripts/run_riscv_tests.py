@@ -9,11 +9,27 @@ RISCV_TESTS_DIR = Path("third_party/riscv-tests/isa/rv32ui")
 MACROS_DIR = Path("third_party/riscv-tests/isa/macros/scalar")
 CUSTOM_ENV_DIR = Path("custom_env")
 ASM_BIN = Path("build/asm/nora-asm")
-SIM_BIN = Path("build/tb_noralite_soc.vvp")
+SIM_BIN = Path("build/rtl/tb_noralite_soc.vvp")
 OUT_DIR = Path("build/riscv_tests")
 
 TIERS = {
-    1: ["add", "sub", "addi", "and", "andi", "or", "ori", "xor", "xori", "slt", "slti", "sltu", "sltiu", "lui", "auipc"],
+    1: [
+        "add",
+        "sub",
+        "addi",
+        "and",
+        "andi",
+        "or",
+        "ori",
+        "xor",
+        "xori",
+        "slt",
+        "slti",
+        "sltu",
+        "sltiu",
+        "lui",
+        "auipc",
+    ],
     2: ["sll", "slli", "srl", "srli", "sra", "srai"],
     3: ["beq", "bne", "blt", "bge", "bltu", "bgeu", "jal", "jalr", "simple"],
     4: ["lw", "lh", "lhu", "lb", "lbu", "sw", "sh", "sb"],
@@ -54,15 +70,25 @@ def resolve_local_labels(lines: list[str]) -> list[str]:
     def replace_ref(match: re.Match, cur_idx: int) -> str:
         digit, direction = match.group(1), match.group(2)
         if direction == "b":
-            matches = [u for d_idx, d_dig, u in label_defs if d_dig == digit and d_idx < cur_idx]
+            matches = [
+                u
+                for d_idx, d_dig, u in label_defs
+                if d_dig == digit and d_idx < cur_idx
+            ]
             return matches[-1] if matches else match.group(0)
         else:
-            matches = [u for d_idx, d_dig, u in label_defs if d_dig == digit and d_idx > cur_idx]
+            matches = [
+                u
+                for d_idx, d_dig, u in label_defs
+                if d_dig == digit and d_idx > cur_idx
+            ]
             return matches[0] if matches else match.group(0)
 
     for idx, line in enumerate(resolved):
         if not line.endswith(":"):
-            resolved[idx] = re.sub(r"\b(\d+)([bf])\b", lambda m: replace_ref(m, idx), line)
+            resolved[idx] = re.sub(
+                r"\b(\d+)([bf])\b", lambda m: replace_ref(m, idx), line
+            )
 
     return resolved
 
@@ -148,7 +174,11 @@ def build_artifacts(lines: list[str]) -> tuple[str, list[str]]:
 
         parts = line.split(None, 1)
         mnemonic = parts[0]
-        ops = [eval_operand(o.strip()) for o in parts[1].split(",")] if len(parts) > 1 else []
+        ops = (
+            [eval_operand(o.strip()) for o in parts[1].split(",")]
+            if len(parts) > 1
+            else []
+        )
 
         if mnemonic == "nop":
             intermediate.append("    addi x0, x0, 0")
@@ -172,7 +202,11 @@ def build_artifacts(lines: list[str]) -> tuple[str, list[str]]:
         elif mnemonic == "bnez":
             intermediate.append(f"    bne {ops[0]}, x0, {ops[1]}")
             pc += 4
-        elif mnemonic in ("sll", "srl", "sra") and len(ops) == 3 and is_int_literal(ops[2]):
+        elif (
+            mnemonic in ("sll", "srl", "sra")
+            and len(ops) == 3
+            and is_int_literal(ops[2])
+        ):
             intermediate.append(f"    {mnemonic}i {ops[0]}, {ops[1]}, {ops[2]}")
             pc += 4
         elif mnemonic == "li":
@@ -200,7 +234,11 @@ def build_artifacts(lines: list[str]) -> tuple[str, list[str]]:
             _, rd, expr = item
             addr_expr = re.sub(
                 r"\b[a-zA-Z_]\w*\b",
-                lambda m: str(symbol_map[m.group(0)]) if m.group(0) in symbol_map else m.group(0),
+                lambda m: (
+                    str(symbol_map[m.group(0)])
+                    if m.group(0) in symbol_map
+                    else m.group(0)
+                ),
                 expr,
             )
             addr = eval(addr_expr, {"__builtins__": None}, {}) & 0xFFFFFFFF
@@ -248,7 +286,9 @@ def run_test(name: str) -> bool:
     asm_text, dmem_words = build_artifacts(lines)
     s_file.write_text(asm_text)
 
-    asm = subprocess.run([str(ASM_BIN), str(s_file), "-o", str(hex_file)], capture_output=True, text=True)
+    asm = subprocess.run(
+        [str(ASM_BIN), str(s_file), "-o", str(hex_file)], capture_output=True, text=True
+    )
     if asm.returncode != 0:
         err = asm.stderr.strip() or asm.stdout.strip()
         print(f"[ASM_ERR ] {name}: {err}")
@@ -278,9 +318,13 @@ def run_test(name: str) -> bool:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run official rv32ui tests on NORAlite.")
+    parser = argparse.ArgumentParser(
+        description="Run official rv32ui tests on NORAlite."
+    )
     parser.add_argument("--test", help="Run a single test by name (e.g., lw)")
-    parser.add_argument("--tier", type=int, choices=[1, 2, 3, 4], help="Run a specific tier (1-4)")
+    parser.add_argument(
+        "--tier", type=int, choices=[1, 2, 3, 4], help="Run a specific tier (1-4)"
+    )
     args = parser.parse_args()
 
     if args.test:
