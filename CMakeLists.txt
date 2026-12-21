@@ -37,3 +37,37 @@ foreach(test_name IN ITEMS test_isa test_frontend test_end_to_end)
     target_link_libraries(${test_name} PRIVATE noralite_asm_lib)
     add_test(NAME ${test_name} COMMAND ${test_name})
 endforeach()
+
+# Core compiler library (shared by test suite)
+add_library(nora_compiler_lib
+    src/compiler/common/source_file.cpp
+    src/compiler/common/diagnostics.cpp
+    src/compiler/lexer/lexer.cpp
+)
+
+target_include_directories(nora_compiler_lib PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/compiler
+)
+
+target_compile_features(nora_compiler_lib PUBLIC cxx_std_20)
+
+# Main compiler executable
+add_executable(nora-cc
+    src/compiler/main.cpp
+)
+target_link_libraries(nora-cc PRIVATE nora_compiler_lib)
+
+# Unit tests
+enable_testing()
+
+add_executable(test_common
+    tests/compiler/test_common.cpp
+)
+target_link_libraries(test_common PRIVATE nora_compiler_lib)
+add_test(NAME compiler.common COMMAND test_common)
+
+add_executable(test_lexer
+    tests/compiler/test_lexer.cpp
+)
+target_link_libraries(test_lexer PRIVATE nora_compiler_lib)
+add_test(NAME compiler.lexer COMMAND test_lexer)

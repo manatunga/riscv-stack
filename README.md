@@ -219,8 +219,8 @@ make run-<sample> # filename without the '.s' extension
 
 - [x] Create an independent source file storage along with universal helper methods for other layers to deal with the raw source string (`common/`: `source_file.hpp` & `source_file.cpp`).
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
-- [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`frontend/token.hpp`).
-- [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`frontend/`: `lexer.hpp` & `lexer.cpp`).
+- [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`lexer/token.hpp`).
+- [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`lexer/`: `lexer.hpp` & `lexer.cpp`).
 
 </details>
 

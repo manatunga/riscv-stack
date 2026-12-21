@@ -50,7 +50,7 @@ namespace noralite::compiler
         void skip_whitespace() noexcept;
 
         /// @brief Skips single-line (//) and multi-line (/* ... */) comments.
-        void skip_comment();
+        void skip_comment() noexcept;
 
         /// @brief Scans an identifier or reserved keyword starting at start_.
         /// @return Token with TokenKind::Identifier or a matched keyword kind.

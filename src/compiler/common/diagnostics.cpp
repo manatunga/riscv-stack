@@ -18,7 +18,7 @@ namespace noralite::compiler
         diagnostics_.push_back(std::move(diagnostic));
     }
 
-    bool Diagnostics::has_error() const noexcept
+    bool Diagnostics::has_errors() const noexcept
     {
         return has_errors_;
     }

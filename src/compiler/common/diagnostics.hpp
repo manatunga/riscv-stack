@@ -169,7 +169,7 @@ namespace noralite::compiler
 
         /// @brief Checks whether at least one ERROR-level diagnostic was recorded.
         /// @return True if any error occurred, false otherwise.
-        [[nodiscard]] bool has_error() const noexcept;
+        [[nodiscard]] bool has_errors() const noexcept;
 
         /// @brief Returns read-only access to all recorded diagnostics.
         /// @return Constant reference to the internal diagnostic list.
