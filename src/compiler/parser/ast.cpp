@@ -8,7 +8,7 @@ namespace noralite::compiler
     AstArena::AstArena(std::size_t source_size)
     {
         nodes_.reserve((source_size / 4) + 1);
-        nodes_.push_back(AstNode{.kind = NodeKind::Invalid});
+        nodes_.push_back(AstNode{.kind = NodeKind::Invalid, .unary{}});
     }
 
     NodeIndex AstArena::alloc(AstNode node)

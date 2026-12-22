@@ -136,7 +136,7 @@ namespace noralite::compiler
 
         union
         {
-            UnaryPayload unary{};   ///< Active for UnaryExpr, ReturnStmt, ExprStmt, UnsafeStmt, SizeofExpr.
+            UnaryPayload unary;     ///< Active for UnaryExpr, ReturnStmt, ExprStmt, UnsafeStmt, SizeofExpr.
             BinaryPayload binary;   ///< Active for BinaryExpr, AssignExpr, IndexExpr, CastExpr, WhileStmt, UntilStmt.
             IfPayload if_stmt;      ///< Active for IfStmt.
             MemberPayload member;   ///< Active for FieldAccessExpr and TypeArray.

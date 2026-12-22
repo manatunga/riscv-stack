@@ -73,3 +73,9 @@ add_executable(test_lexer
 )
 target_link_libraries(test_lexer PRIVATE nora_compiler_lib)
 add_test(NAME compiler.lexer COMMAND test_lexer)
+
+add_executable(test_parser
+    tests/compiler/test_parser.cpp
+)
+target_link_libraries(test_parser PRIVATE nora_compiler_lib)
+add_test(NAME compiler.parser COMMAND test_parser)

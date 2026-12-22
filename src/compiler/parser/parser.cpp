@@ -314,6 +314,7 @@ namespace noralite::compiler
             .kind = NodeKind::TypeNamed,
             .start = tok.start,
             .end = tok.end,
+            .unary{},
         });
     }
 
@@ -371,6 +372,7 @@ namespace noralite::compiler
                 .kind = NodeKind::BreakStmt,
                 .start = break_tok.start,
                 .end = end,
+                .unary{},
             });
         }
 
@@ -391,6 +393,7 @@ namespace noralite::compiler
                 .kind = NodeKind::ContinueStmt,
                 .start = cont_tok.start,
                 .end = end,
+                .unary{},
             });
         }
 
@@ -1318,6 +1321,7 @@ namespace noralite::compiler
             .kind = NodeKind::StringLiteral,
             .start = asm_tok.start,
             .end = asm_tok.end,
+            .unary{},
         });
 
         if (!expect(
@@ -1489,6 +1493,7 @@ namespace noralite::compiler
                 .kind = NodeKind::IntLiteral,
                 .start = int_tok.start,
                 .end = int_tok.end,
+                .unary{},
             });
             break;
         }
@@ -1500,6 +1505,7 @@ namespace noralite::compiler
                 .kind = NodeKind::StringLiteral,
                 .start = str_tok.start,
                 .end = str_tok.end,
+                .unary{},
             });
             break;
         }
@@ -1511,6 +1517,7 @@ namespace noralite::compiler
                 .kind = NodeKind::CharLiteral,
                 .start = char_tok.start,
                 .end = char_tok.end,
+                .unary{},
             });
             break;
         }
@@ -1523,6 +1530,7 @@ namespace noralite::compiler
                 .kind = NodeKind::BoolLiteral,
                 .start = bool_tok.start,
                 .end = bool_tok.end,
+                .unary{},
             });
             break;
         }
@@ -1534,6 +1542,7 @@ namespace noralite::compiler
                 .kind = NodeKind::NullLiteral,
                 .start = null_tok.start,
                 .end = null_tok.end,
+                .unary{},
             });
             break;
         }
@@ -1545,6 +1554,7 @@ namespace noralite::compiler
                 .kind = NodeKind::Identifier,
                 .start = ident_tok.start,
                 .end = ident_tok.end,
+                .unary{},
             });
             break;
         }
