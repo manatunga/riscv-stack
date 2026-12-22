@@ -21,44 +21,45 @@ namespace noralite::compiler
     /// @brief Categorizes every type, expression, statement, and declaration node in the AST.
     enum class NodeKind : std::uint8_t
     {
-        Invalid = 0,     ///< Sentinel or error-recovery placeholder node.
-        TypeNamed,       ///< Named type reference (e.g., u32, addr, mmio, RingBuffer).
-        TypeArray,       ///< Slice (array[T]) or fixed-size array (array[T, N]) type.
-        IntLiteral,      ///< Integer literal expression.
-        StringLiteral,   ///< String literal expression.
-        CharLiteral,     ///< Character literal expression.
-        BoolLiteral,     ///< Boolean literal ('true' or 'false').
-        NullLiteral,     ///< Zero-address literal ('null').
-        Identifier,      ///< Variable, constant, or function name reference.
-        UnaryExpr,       ///< Prefix unary operation (-, !, ~).
-        BinaryExpr,      ///< Infix binary operation (+, -, *, /, &, |, !&, ==, etc.).
-        AssignExpr,      ///< Assignment or compound assignment (=, +=, -=, |=, &=, etc.).
-        CallExpr,        ///< Function or intrinsic method invocation.
-        FieldAccessExpr, ///< Dot member access expression (target.member).
-        IndexExpr,       ///< Subscript indexing expression (lhs[rhs]).
-        CastExpr,        ///< Explicit type conversion expression (lhs as rhs).
-        SizeofExpr,      ///< Compile-time byte size query (sizeof(type)).
-        BlockStmt,       ///< Brace-delimited sequence of statements.
-        ExprStmt,        ///< Standalone expression evaluated as a statement.
-        LetStmt,         ///< Mutable local variable declaration ('let').
-        ConstStmt,       ///< Compile-time constant declaration ('const').
-        StaticStmt,      ///< Global mutable storage declaration ('static').
-        ExternStmt,      ///< External linker symbol declaration ('extern').
-        ReturnStmt,      ///< Function return statement ('return').
-        BreakStmt,       ///< Loop termination statement ('break').
-        ContinueStmt,    ///< Loop iteration skip statement ('continue').
-        IfStmt,          ///< Conditional branch statement ('if' / 'else').
-        WhileStmt,       ///< Pre-condition loop statement ('while').
-        UntilStmt,       ///< Negated pre-condition loop statement ('until').
-        ForStmt,         ///< Slice/range iteration statement ('for item in iter').
-        LoopStmt,        ///< Unconditional infinite loop statement ('loop').
-        UnsafeStmt,      ///< Privileged low-level code block ('unsafe').
-        AsmStmt,         ///< Inline RV32I assembly statement ('asm').
-        FuncDecl,        ///< Top-level function declaration ('func').
-        ParamDecl,       ///< Function parameter declaration (name: Type).
-        StructDecl,      ///< Composite structure type declaration ('struct').
-        FieldDecl,       ///< Structure member field declaration (name: Type).
-        EnumDecl         ///< Enumerated type declaration ('enum').
+        Invalid = 0,      ///< Sentinel or error-recovery placeholder node.
+        TypeNamed,        ///< Named type reference (e.g., u32, addr, mmio, RingBuffer).
+        TypeArray,        ///< Slice (array[T]) or fixed-size array (array[T, N]) type.
+        IntLiteral,       ///< Integer literal expression.
+        StringLiteral,    ///< String literal expression.
+        CharLiteral,      ///< Character literal expression.
+        BoolLiteral,      ///< Boolean literal ('true' or 'false').
+        NullLiteral,      ///< Zero-address literal ('null').
+        Identifier,       ///< Variable, constant, or function name reference.
+        UnaryExpr,        ///< Prefix unary operation (-, !, ~).
+        PostfixUnaryExpr, ///< Postfix unary operation (++, --)
+        BinaryExpr,       ///< Infix binary operation (+, -, *, /, &, |, !&, ==, etc.).
+        AssignExpr,       ///< Assignment or compound assignment (=, +=, -=, |=, &=, etc.).
+        CallExpr,         ///< Function or intrinsic method invocation.
+        FieldAccessExpr,  ///< Dot member access expression (target.member).
+        IndexExpr,        ///< Subscript indexing expression (lhs[rhs]).
+        CastExpr,         ///< Explicit type conversion expression (lhs as rhs).
+        SizeofExpr,       ///< Compile-time byte size query (sizeof(type)).
+        BlockStmt,        ///< Brace-delimited sequence of statements.
+        ExprStmt,         ///< Standalone expression evaluated as a statement.
+        LetStmt,          ///< Mutable local variable declaration ('let').
+        ConstStmt,        ///< Compile-time constant declaration ('const').
+        StaticStmt,       ///< Global mutable storage declaration ('static').
+        ExternStmt,       ///< External linker symbol declaration ('extern').
+        ReturnStmt,       ///< Function return statement ('return').
+        BreakStmt,        ///< Loop termination statement ('break').
+        ContinueStmt,     ///< Loop iteration skip statement ('continue').
+        IfStmt,           ///< Conditional branch statement ('if' / 'else').
+        WhileStmt,        ///< Pre-condition loop statement ('while').
+        UntilStmt,        ///< Negated pre-condition loop statement ('until').
+        ForStmt,          ///< Slice/range iteration statement ('for item in iter').
+        LoopStmt,         ///< Unconditional infinite loop statement ('loop').
+        UnsafeStmt,       ///< Privileged low-level code block ('unsafe').
+        AsmStmt,          ///< Inline RV32I assembly statement ('asm').
+        FuncDecl,         ///< Top-level function declaration ('func').
+        ParamDecl,        ///< Function parameter declaration (name: Type).
+        StructDecl,       ///< Composite structure type declaration ('struct').
+        FieldDecl,        ///< Structure member field declaration (name: Type).
+        EnumDecl          ///< Enumerated type declaration ('enum').
     };
 
     /// @brief Payload for single-operand expressions and statements (UnaryExpr, ReturnStmt, ExprStmt, UnsafeStmt, SizeofExpr).
@@ -84,11 +85,11 @@ namespace noralite::compiler
         NodeIndex else_branch = INVALID_NODE; ///< Optional else block or chained IfStmt (INVALID_NODE if absent).
     };
 
-    /// @brief Payload for member accesses (FieldAccessExpr) and array type annotations (TypeArray).
+    /// @brief Payload for member accesses (FieldAccessExpr).
     struct MemberPayload
     {
-        Token member_name{};             ///< Field name token (or unused for TypeArray).
-        NodeIndex target = INVALID_NODE; ///< Base object expression (or element type / size expression).
+        Token member_name{};             ///< Field name token.
+        NodeIndex target = INVALID_NODE; ///< Base object expression.
     };
 
     /// @brief Payload for named declarations and bindings (LetStmt, ConstStmt, StaticStmt, ExternStmt, ParamDecl, FieldDecl).

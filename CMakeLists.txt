@@ -43,6 +43,8 @@ add_library(nora_compiler_lib
     src/compiler/common/source_file.cpp
     src/compiler/common/diagnostics.cpp
     src/compiler/lexer/lexer.cpp
+    src/compiler/parser/ast.cpp
+    src/compiler/parser/parser.cpp
 )
 
 target_include_directories(nora_compiler_lib PUBLIC

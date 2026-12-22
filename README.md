@@ -231,7 +231,8 @@ make run-nora-<sample> # filename without the '.nora' extension
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`common/`: `diagnostics.hpp` & `diagnostics.cpp`).
 - [x] Define lexical token kinds, lazy zero-copy token metadata structures, and formatting helpers (`lexer/token.hpp`).
 - [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`lexer/`: `lexer.hpp` & `lexer.cpp`).
-- [x] Lay out payload, node and arena data structures for the arena-allocated flat AST (`parser/`: `ast.hpp` & `ast.cpp`).
+- [x] Lay out payload, node and arena data structures for the data-oriented flat-arena AST (`parser/`: `ast.hpp` & `ast.cpp`).
+- [x] Construct a hybrid recursive-descent + pratt LL(2) parser to integrate with the streaming lexer (`parser/`: `parser.hpp` & `parser.cpp`).
 
 </details>
 
