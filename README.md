@@ -233,6 +233,7 @@ make run-nora-<sample> # filename without the '.nora' extension
 - [x] Construct a streaming (pull-based), zero-copy lexer with radix literal scanning and error reporting (`lexer/`: `lexer.hpp` & `lexer.cpp`).
 - [x] Lay out payload, node and arena data structures for the data-oriented flat-arena AST (`parser/`: `ast.hpp` & `ast.cpp`).
 - [x] Construct a hybrid recursive-descent + pratt LL(2) parser to integrate with the streaming lexer (`parser/`: `parser.hpp` & `parser.cpp`).
+- [x] Set type definitions, TypeTable and associated helper methods for semantic analysis (`sema/`: `types.hpp` & `types.cpp`).
 
 </details>
 

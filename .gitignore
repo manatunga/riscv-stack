@@ -11,6 +11,7 @@ a.out
 
 # Third party tests
 third_party/
+rmbr.txt
 
 # Build artifacts
 build/
