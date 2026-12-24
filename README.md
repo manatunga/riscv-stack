@@ -234,6 +234,7 @@ make run-nora-<sample> # filename without the '.nora' extension
 - [x] Lay out payload, node and arena data structures for the data-oriented flat-arena AST (`parser/`: `ast.hpp` & `ast.cpp`).
 - [x] Construct a hybrid recursive-descent + pratt LL(2) parser to integrate with the streaming lexer (`parser/`: `parser.hpp` & `parser.cpp`).
 - [x] Set type definitions, TypeTable and associated helper methods for semantic analysis (`sema/`: `types.hpp` & `types.cpp`).
+- [x] Define SymbolTable, with scope and symbol tracking and storage, symbol resolution hash-maps and relevant helper methods.
 
 </details>
 
