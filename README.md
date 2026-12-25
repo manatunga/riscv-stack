@@ -4,12 +4,13 @@
 
 <img src="https://img.shields.io/badge/language-Verilog%20%7C%20C++20%20%7C%20RISC--V%20Assembly-blue?style=for-the-badge">&nbsp;&nbsp; <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge">
 
-**NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
+**NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler and compiler.
 
 Built with a strict bottom-up philosophy, the project eliminates high-level black-box abstractions to reconstruct every layer of a general-purpose computing stack:
 
 - Hardware RTL: Primitive logic gates, 32-bit ALU, sequential registers, RAM, ROM, and a full 32-bit CPU.
-- Software Toolchain: A custom assembler and a compiler targeting either a custom language (`noralang`).
+- Software Toolchain: A custom assembler (`nora-asm`) and a compiler (`nora-cc`) targeting a custom language (`noralang`).
+  - `.nora` file program ——(compiled with `nora-cc`)——> `.s` RISC-V assembly program ——(assembled with `nora-asm`)——> `.hex` machine code executable ——> fed into NORAlite SoC to execute.
 
 _\*Fun fact: NORA stands for "No One Reads Assembly"._
 
@@ -23,7 +24,9 @@ Alongside the RISC-V CPU, NORAlite also contains dedicated external RAM and ROM 
 
 Towards the software stack built on NORAlite, this computer system features a fully handcrafted two-pass RV32I Assembler, comprised of a batch (eager), zero-copy lexer, a line-oriented LL(2) recusive descent parser, and a two-pass encoder that is able to compile any RISC-V Assembly written for the RV32I integer-set down to a machine-code hex file, that can be directly consumed and executed by the NORAlite SoC.
 
-Below is the planned architecture at a glance as a stack:
+Alongside the assembler is the fully handcrafted compiler built for translating custom `.nora` NoraLang programs directly to valid RISC-V assembly tailored to NORAlite's architecture. Features a pull-based (streaming), zero-copy lexer, a hybrid recursive-descent + pratt LL(2) parser that constructs a data-oriented flat arena AST, and a two-pass, data-oriented and strictly-typed semantic analyzer that verifies the AST.
+
+Below is the architecture at a glance as a stack:
 
 ```
 +--------------------------------------------------------+
@@ -234,7 +237,8 @@ make run-nora-<sample> # filename without the '.nora' extension
 - [x] Lay out payload, node and arena data structures for the data-oriented flat-arena AST (`parser/`: `ast.hpp` & `ast.cpp`).
 - [x] Construct a hybrid recursive-descent + pratt LL(2) parser to integrate with the streaming lexer (`parser/`: `parser.hpp` & `parser.cpp`).
 - [x] Set type definitions, TypeTable and associated helper methods for semantic analysis (`sema/`: `types.hpp` & `types.cpp`).
-- [x] Define SymbolTable, with scope and symbol tracking and storage, symbol resolution hash-maps and relevant helper methods.
+- [x] Define SymbolTable, with scope and symbol tracking and storage, symbol resolution hash-maps and relevant helper methods (`sema/`: `symbol_table.hpp` & `symbol_table.cpp`).
+- [x] Finalize the two-pass, data-oriented, strictly-typed semantic analyzer tailored specifically to bare metal RV32I and NORAlite's hardware architecture (`sema/`: `analyzer.hpp` & `analyzer.cpp`).
 
 </details>
 
@@ -259,7 +263,7 @@ riscv-stack(noralite)/
 ├── src/                  # Software toolchain & OS
 │   ├── assembler/        # Custom RV32I Assembler (diagnostics, isa, frontend, backend, io)
 │   ├── compiler/         # Compiler for custom language (noralang)
-│   └── os/               # Dedicated OS for NORAlite SoC
+│   └── os/               # Future goal: Dedicated OS for NORAlite SoC, written in NoraLang
 │
 ├── tests/                # C++ toolchain test suites
 │   └── assembler/        # Unit & golden encoding tests (test_isa, test_frontend, test_end_to_end)

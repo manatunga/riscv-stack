@@ -48,13 +48,14 @@ namespace noralite::compiler
     /// @brief Permanent descriptor for a declared variable, constant, parameter, or function.
     struct Symbol
     {
-        std::string_view name = "";               ///< Zero-copy identifier slice into SourceFile.
-        ScopeId scope = INVALID_SCOPE;            ///< Lexical ScopeId where this symbol was declared.
-        TypeId type = INVALID_TYPE;               ///< Value TypeId, or return TypeId for functions.
-        std::uint32_t param_start = 0;            ///< Starting index in param_types_ for function parameters.
-        SymbolId prev_in_bucket = INVALID_SYMBOL; ///< Intrusive link to the next older symbol in the same hash bucket.
-        std::uint16_t param_count = 0;            ///< Number of parameters when kind is SymbolKind::Func.
-        SymbolKind kind = SymbolKind::Invalid;    ///< Semantic category of this symbol.
+        std::string_view name = "";                              ///< Zero-copy identifier slice into SourceFile.
+        ScopeId scope = INVALID_SCOPE;                           ///< Lexical ScopeId where this symbol was declared.
+        TypeId type = INVALID_TYPE;                              ///< Value TypeId, or return TypeId for functions.
+        std::uint32_t param_start = 0;                           ///< Starting index in param_types_ for function parameters
+        std::optional<std::uint32_t> const_value = std::nullopt; ///< Optional storage of numeric contant value.
+        SymbolId prev_in_bucket = INVALID_SYMBOL;                ///< Intrusive link to the next older symbol in the same hash bucket.
+        std::uint16_t param_count = 0;                           ///< Number of parameters when kind is SymbolKind::Func.
+        SymbolKind kind = SymbolKind::Invalid;                   ///< Semantic category of this symbol.
     };
 
     /// @brief Data-oriented symbol table supporting O(1) lexical lookup and scope-exit unlinking.
