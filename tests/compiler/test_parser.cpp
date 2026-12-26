@@ -19,6 +19,7 @@ namespace
         Lexer lexer(file, diag);
         AstArena arena(src.size());
         Parser parser(lexer, arena, diag, file);
+
         parser.parse_program();
         return arena;
     }

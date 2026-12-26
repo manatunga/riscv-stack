@@ -45,6 +45,9 @@ add_library(nora_compiler_lib
     src/compiler/lexer/lexer.cpp
     src/compiler/parser/ast.cpp
     src/compiler/parser/parser.cpp
+    src/compiler/sema/types.cpp
+    src/compiler/sema/symbol_table.cpp
+    src/compiler/sema/analyzer.cpp
 )
 
 target_include_directories(nora_compiler_lib PUBLIC
@@ -79,3 +82,9 @@ add_executable(test_parser
 )
 target_link_libraries(test_parser PRIVATE nora_compiler_lib)
 add_test(NAME compiler.parser COMMAND test_parser)
+
+add_executable(test_sema
+    tests/compiler/test_sema.cpp
+)
+target_link_libraries(test_sema PRIVATE nora_compiler_lib)
+add_test(NAME compiler.sema COMMAND test_sema)

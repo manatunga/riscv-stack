@@ -18,14 +18,6 @@ _\*Fun fact: NORA stands for "No One Reads Assembly"._
 
 NORAlite implements a minimalistic, general-purpose full-stack computer system based on the 32-bit RISC-V integer base set (RV32I).
 
-At the core of its hardware, NORAlite houses a Harvard-style single-cycle processor integrating core components (ALU, program counter, 32 general-purpose registers, branch unit, control unit, and LSU). Strip away all abstraction, and the hardware of NORAlite is an amalgamation of self-created primitive logic gates (`AND`, `OR`, `NOT`, and `NAND`).
-
-Alongside the RISC-V CPU, NORAlite also contains dedicated external RAM and ROM modules wired into the CPU at a top-level SoC module. This paves the way for much more convenient testing and allows for modular peripheral upgrades in the future.
-
-Towards the software stack built on NORAlite, this computer system features a fully handcrafted two-pass RV32I Assembler, comprised of a batch (eager), zero-copy lexer, a line-oriented LL(2) recusive descent parser, and a two-pass encoder that is able to compile any RISC-V Assembly written for the RV32I integer-set down to a machine-code hex file, that can be directly consumed and executed by the NORAlite SoC.
-
-Alongside the assembler is the fully handcrafted compiler built for translating custom `.nora` NoraLang programs directly to valid RISC-V assembly tailored to NORAlite's architecture. Features a pull-based (streaming), zero-copy lexer, a hybrid recursive-descent + pratt LL(2) parser that constructs a data-oriented flat arena AST, and a two-pass, data-oriented and strictly-typed semantic analyzer that verifies the AST.
-
 Below is the architecture at a glance as a stack:
 
 ```
@@ -58,7 +50,14 @@ Below is the architecture at a glance as a stack:
 
 ```
 
-### Elaborated Hardware SoC & CPU Schematic
+### NORAlite Hardware SoC
+
+At the core of its hardware, NORAlite houses a Harvard-style single-cycle processor integrating core components (ALU, program counter, 32 general-purpose registers, branch unit, control unit, and LSU). Strip away all abstraction, and the hardware of NORAlite is an amalgamation of self-created primitive logic gates (`AND`, `OR`, `NOT`, and `NAND`).
+
+Alongside the RISC-V CPU, NORAlite also contains dedicated external RAM and ROM modules wired into the CPU at a top-level SoC module. This paves the way for much more convenient testing and allows for modular peripheral upgrades in the future.
+
+
+#### Elaborated Hardware SoC & CPU Schematic
 
 _Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL Elaboration:_
 
@@ -73,6 +72,25 @@ _Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL El
 <p align="center">
   <img src="assets/cpu_schematic.svg" alt="NORAlite SoC RTL Schematic" width="100%">
 </p>
+
+### nora-asm and nora-cc
+
+Towards the software stack built on NORAlite, this computer system features a fully handcrafted two-pass RV32I Assembler, comprised of a batch (eager), zero-copy lexer, a line-oriented LL(2) recusive descent parser, and a two-pass encoder that is able to compile any RISC-V Assembly written for the RV32I integer-set down to a machine-code hex file, that can be directly consumed and executed by the NORAlite SoC.
+
+Alongside the assembler is the fully handcrafted compiler built for translating custom `.nora` NoraLang programs directly to valid RISC-V assembly tailored to NORAlite's architecture. Features a pull-based (streaming), zero-copy lexer, a hybrid recursive-descent + pratt LL(2) parser that constructs a data-oriented flat arena AST, and a two-pass, data-oriented and strictly-typed semantic analyzer that verifies the AST.
+
+One of the main focal points of this custom language is to tackle a major issue in Developer Experience when it comes to handling diagnostics and errors, as most developer tools (minus a few exceptions) are often unorganised and verbose due to boilerplate. Hence, both `nora-asm` and `nora-cc` have built-in ergonomic diagnostics that are readable, concise yet communicates the exact error or problem occured during compiling or assembling. Inspired from `rustc`'s diagnostical outputs.
+
+An example of Nora Compiler's error output (Nora Assembler also contains the exact diagnostic output layout):
+
+```
+error: expected '(', found '{'
+  --> test.nora:43:13
+   |
+43 |         asm { "nop" };
+   |             ^
+   = help: add asm instructions within '()' after 'asm'
+```
 
 ## Hardware Specifications
 
@@ -121,8 +139,8 @@ make asm
 make test-asm
 
 # Build and test the C++20 compiler (nora-cc)
-make compiler
-make test-compiler
+make cc
+make test-cc
 
 # Run official RISC-V RV32I compliance suite (auto-clones riscv-tests on first run)
 make test-riscv

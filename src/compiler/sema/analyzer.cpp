@@ -74,12 +74,13 @@ namespace noralite::compiler
         const AstArena &arena,
         const SourceFile &source_file,
         Diagnostics &diagnostics)
-        : arena_(arena), source_file_(source_file), diagnostics_(diagnostics),
-          node_symbols_(arena.size(), INVALID_SYMBOL),
-          node_types_(arena.size(), INVALID_TYPE) {}
+        : arena_(arena), source_file_(source_file), diagnostics_(diagnostics) {}
 
     bool Analyzer::analyze()
     {
+        node_symbols_.assign(arena_.size(), INVALID_SYMBOL);
+        node_types_.assign(arena_.size(), INVALID_TYPE);
+
         collect_top_level();
         analyze_top_level_bodies();
 
@@ -1212,7 +1213,12 @@ namespace noralite::compiler
         case NodeKind::BinaryExpr:
         {
             const TypeId lhs = analyze_expr(node.binary.lhs);
-            const TypeId rhs = analyze_expr(node.binary.rhs, lhs);
+
+            const bool is_addr_offset =
+                types_.is_address(lhs) &&
+                (node.binary.op == TokenKind::Plus || node.binary.op == TokenKind::Minus);
+            const TypeId rhs = analyze_expr(node.binary.rhs, is_addr_offset ? types_.u32() : lhs);
+
             if (lhs == INVALID_TYPE || rhs == INVALID_TYPE)
             {
                 return INVALID_TYPE;
