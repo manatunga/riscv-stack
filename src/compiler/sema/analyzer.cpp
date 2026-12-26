@@ -1490,6 +1490,157 @@ namespace noralite::compiler
         case NodeKind::CallExpr:
         {
             const AstNode &callee_node = arena_.get(node.list.extra_node);
+            if (callee_node.kind == NodeKind::FieldAccessExpr)
+            {
+                const TypeId target_type = analyze_expr(callee_node.member.target);
+                if (target_type == INVALID_TYPE)
+                {
+                    return INVALID_TYPE;
+                }
+
+                const std::string_view method = source_file_.extract_source(callee_node.member.member_name.start, callee_node.member.member_name.end);
+                if (!types_.is_address(target_type))
+                {
+                    const Location location = source_file_.calculate_location(callee_node.start, callee_node.end);
+                    diagnostics_.report({
+                        ErrorSeverity::ERROR,
+                        ErrorCode::SEMA_INVALID_FIELD_ACCESS,
+                        location,
+                        std::format("no method '{}' found on type '{}'", method, type_id_to_name(types_, target_type)),
+                        "built-in '.read()' and '.write()' methods are available on 'addr' and 'mmio'",
+                    });
+                    return INVALID_TYPE;
+                }
+
+                const std::span<const NodeIndex> args = arena_.get_list(node.list.list_start, node.list.list_count);
+                if (method == "read")
+                {
+                    if (!args.empty())
+                    {
+                        const Location location = source_file_.calculate_location(node.start, node.end);
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_INVALID_ARG_COUNT,
+                            location,
+                            std::format("method 'read' expects 0 argument(s), but {} were provided", args.size()),
+                            std::nullopt,
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    result = types_.u32();
+
+                    break;
+                }
+                if (method == "write")
+                {
+                    if (args.size() != 1)
+                    {
+                        const Location location = source_file_.calculate_location(node.start, node.end);
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_INVALID_ARG_COUNT,
+                            location,
+                            std::format("method 'write' expects 1 argument(s), but {} were provided", args.size()),
+                            std::nullopt,
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    const TypeId val_type = analyze_expr(args[0], types_.u32());
+                    if (val_type == INVALID_TYPE)
+                    {
+                        return INVALID_TYPE;
+                    }
+                    if (val_type != types_.u32())
+                    {
+                        const AstNode &arg_node = arena_.get(args[0]);
+                        const Location location = source_file_.calculate_location(arg_node.start, arg_node.end);
+
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_TYPE_MISMATCH,
+                            location,
+                            std::format("type mismatch: expected 'u32', found '{}'", type_id_to_name(types_, val_type)),
+                            "use an explicit 'as u32' cast",
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    result = types_.void_type();
+
+                    break;
+                }
+                if (method == "read_u8")
+                {
+                    if (!args.empty())
+                    {
+                        const Location location = source_file_.calculate_location(node.start, node.end);
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_INVALID_ARG_COUNT,
+                            location,
+                            std::format("method 'read_u8' expects 0 argument(s), but {} were provided", args.size()),
+                            std::nullopt,
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    result = types_.u8();
+                    break;
+                }
+                if (method == "write_u8")
+                {
+                    if (args.size() != 1)
+                    {
+                        const Location location = source_file_.calculate_location(node.start, node.end);
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_INVALID_ARG_COUNT,
+                            location,
+                            std::format("method 'write_u8' expects 1 argument(s), but {} were provided", args.size()),
+                            std::nullopt,
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    const TypeId val_type = analyze_expr(args[0], types_.u8());
+                    if (val_type == INVALID_TYPE)
+                    {
+                        return INVALID_TYPE;
+                    }
+                    if (val_type != types_.u8())
+                    {
+                        const AstNode &arg_node = arena_.get(args[0]);
+                        const Location location = source_file_.calculate_location(arg_node.start, arg_node.end);
+                        diagnostics_.report({
+                            ErrorSeverity::ERROR,
+                            ErrorCode::SEMA_TYPE_MISMATCH,
+                            location,
+                            std::format("type mismatch: expected 'u8', found '{}'", type_id_to_name(types_, val_type)),
+                            "use an explicit 'as u8' cast",
+                        });
+                        return INVALID_TYPE;
+                    }
+
+                    result = types_.void_type();
+                    break;
+                }
+
+                const Location location = source_file_.calculate_location(
+                    callee_node.member.member_name.start,
+                    callee_node.member.member_name.end);
+
+                diagnostics_.report({
+                    ErrorSeverity::ERROR,
+                    ErrorCode::SEMA_INVALID_FIELD_ACCESS,
+                    location,
+                    std::format("unknown method '{}' on type '{}'", method, type_id_to_name(types_, target_type)),
+                    "valid methods on 'addr' and 'mmio' are 'read', 'write', 'read_u8', and 'write_u8'",
+                });
+                return INVALID_TYPE;
+            }
+
             if (callee_node.kind != NodeKind::Identifier)
             {
                 const Location location = source_file_.calculate_location(callee_node.start, callee_node.end);

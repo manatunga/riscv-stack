@@ -152,7 +152,7 @@ make test-all
 ./build/asm/nora-asm programs/asm/00_soc_smoke_test.s -o build/sample.hex
 
 # Assemble and run an assembly sample (programs/asm/<sample>.s) on the SoC in one go
-make run-<sample> # filename without the '.s' extension
+make run-asm-<sample> # filename without the '.s' extension
 
 # Compile, assemble, and run a NORAlang program (programs/nora/<sample>.nora) on the SoC
 make run-nora-<sample> # filename without the '.nora' extension

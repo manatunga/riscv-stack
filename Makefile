@@ -75,7 +75,7 @@ test-riscv: all asm $(RISCV_TESTS_DIR)
 test-all: test test-asm test-compiler test-riscv
 
 # Assemble and run an assembly program (programs/asm/<sample>.s)
-run-%: programs/asm/%.s soc asm
+run-asm-%: programs/asm/%.s soc asm
 	@mkdir -p $(PROG_BUILD_DIR)
 	./$(ASM_BUILD_DIR)/nora-asm $< -o $(PROG_BUILD_DIR)/$*.hex
 	$(VVP) $(RTL_BUILD_DIR)/tb_noralite_soc.vvp +HEX=$(PROG_BUILD_DIR)/$*.hex
